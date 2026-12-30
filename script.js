@@ -1,5 +1,5 @@
 /* =========================================================
-   Comunidad Logística (CL México) · «La red viva»
+   Comunidad Logística México · «La red viva»
    JavaScript propio, sin librerías.
    ========================================================= */
 
@@ -60,7 +60,7 @@ const WHATSAPP_NUMBER = "527772227965";
       return;
     }
     $$('[data-wa-link]').forEach((a) => {
-      a.href = waUrl('Hola, vi la página de Comunidad Logística y quiero más información.');
+      a.href = waUrl('Hola, vi la página de Comunidad Logística México y quiero más información.');
       a.target = '_blank';
       a.rel = 'noopener';
     });
@@ -371,7 +371,7 @@ const WHATSAPP_NUMBER = "527772227965";
       ctx.save();
       ctx.setLineDash([6, 9]);
       ctx.lineDashOffset = -time * 0.02;
-      ctx.strokeStyle = 'rgba(245,130,32,.3)';
+      ctx.strokeStyle = 'rgba(26,181,185,.3)';
       ctx.lineWidth = 1.2;
       for (let i = 0; i < hubs.length; i++) {
         const a = P[hubs[i]], b = P[hubs[(i + 1) % hubs.length]];
@@ -412,12 +412,12 @@ const WHATSAPP_NUMBER = "527772227965";
         const t0 = Math.max(0, p.t - 0.14);
         const x0 = A2.x + (B2.x - A2.x) * t0, y0 = A2.y + (B2.y - A2.y) * t0;
         const g = ctx.createLinearGradient(x0, y0, x, y);
-        g.addColorStop(0, 'rgba(245,130,32,0)'); g.addColorStop(1, 'rgba(245,130,32,.85)');
+        g.addColorStop(0, 'rgba(26,181,185,0)'); g.addColorStop(1, 'rgba(26,181,185,.85)');
         ctx.strokeStyle = g; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x, y); ctx.stroke();
         ctx.save();
-        ctx.shadowColor = '#F58220'; ctx.shadowBlur = 12;
-        ctx.fillStyle = '#FFA24D';
+        ctx.shadowColor = '#1AB5B9'; ctx.shadowBlur = 12;
+        ctx.fillStyle = '#5CD6DA';
         ctx.beginPath(); ctx.arc(x, y, 2.8, 0, 6.2832); ctx.fill();
         ctx.restore();
       });
@@ -431,7 +431,7 @@ const WHATSAPP_NUMBER = "527772227965";
       pulses.forEach((p) => {
         p.r += sec * 70;
         const c = P[p.hub];
-        ctx.strokeStyle = 'rgba(245,130,32,' + (0.5 * (1 - p.r / 260)).toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(26,181,185,' + (0.5 * (1 - p.r / 260)).toFixed(3) + ')';
         ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.arc(c.x, c.y, p.r, 0, 6.2832); ctx.stroke();
       });
@@ -440,12 +440,12 @@ const WHATSAPP_NUMBER = "527772227965";
       hubs.forEach((hIdx, k) => {
         const c = P[hIdx];
         const pulse = (Math.sin(time * 0.003 + k) + 1) / 2;
-        ctx.strokeStyle = 'rgba(245,130,32,' + (0.55 - 0.35 * pulse).toFixed(3) + ')';
+        ctx.strokeStyle = 'rgba(26,181,185,' + (0.55 - 0.35 * pulse).toFixed(3) + ')';
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(c.x, c.y, 9 + pulse * 7, 0, 6.2832); ctx.stroke();
         ctx.save();
-        ctx.shadowColor = '#F58220'; ctx.shadowBlur = 14;
-        ctx.fillStyle = '#F58220';
+        ctx.shadowColor = '#1AB5B9'; ctx.shadowBlur = 14;
+        ctx.fillStyle = '#1AB5B9';
         ctx.beginPath(); ctx.arc(c.x, c.y, 5, 0, 6.2832); ctx.fill();
         ctx.restore();
         const chip = chips[k];
@@ -672,7 +672,8 @@ const WHATSAPP_NUMBER = "527772227965";
   function initForm() {
     const form = $('#form');
     if (!form) return;
-    const nombre = $('#f-nombre'), rol = $('#f-rol'), empresa = $('#f-empresa'), msg = $('#f-msg');
+    const nombre = $('#f-nombre'), correo = $('#f-correo'), ciudad = $('#f-ciudad'), rol = $('#f-rol'), empresa = $('#f-empresa'), msg = $('#f-msg');
+    const correoOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
     const chips = $$('input[name="interes"]', form);
     const stamp = $('#stamp');
     let autoMsg = '';
@@ -697,20 +698,26 @@ const WHATSAPP_NUMBER = "527772227965";
       input.setAttribute('aria-invalid', text ? 'true' : 'false');
     };
     nombre.addEventListener('input', () => { if (nombre.value.trim()) setErr(nombre, ''); });
+    correo.addEventListener('input', () => { if (correoOk(correo.value)) setErr(correo, ''); });
+    ciudad.addEventListener('input', () => { if (ciudad.value.trim()) setErr(ciudad, ''); });
     rol.addEventListener('change', () => { if (rol.value) setErr(rol, ''); });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       let ok = true;
       if (!nombre.value.trim()) { setErr(nombre, 'Escribe tu nombre para saber con quién hablamos.'); ok = false; }
+      if (!correo.value.trim()) { setErr(correo, 'Escribe tu correo electrónico para poder responderte.'); ok = false; }
+      else if (!correoOk(correo.value)) { setErr(correo, 'Revisa tu correo: debe verse así, nombre@correo.com.'); ok = false; }
+      if (!ciudad.value.trim()) { setErr(ciudad, 'Escribe la ciudad desde la que nos escribes.'); ok = false; }
       if (!rol.value) { setErr(rol, 'Elige el rol que mejor te describe.'); ok = false; }
-      if (!ok) { (nombre.value.trim() ? rol : nombre).focus(); return; }
+      if (!ok) { const first = [nombre, correo, ciudad, rol].find((el) => el.closest('.field').classList.contains('invalid')); if (first) first.focus(); return; }
       if (!WHATSAPP_NUMBER) return;
       const intereses = chips.filter((c) => c.checked).map((c) => c.value);
       let t = 'Hola, soy ' + nombre.value.trim() + ' (' + rol.value + (empresa.value.trim() ? ', ' + empresa.value.trim() : '') + ').';
+      t += ' Mi correo es ' + correo.value.trim() + ' y soy de ' + ciudad.value.trim() + '.';
       t += ' Me interesa: ' + (intereses.length ? intereses.join(', ') : 'conocer más de la comunidad') + '.';
       if (msg.value.trim()) t += ' ' + msg.value.trim();
-      t += ' — Enviado desde la página de Comunidad Logística (CL México).';
+      t += ' — Enviado desde la página de Comunidad Logística México.';
       if (stamp) stamp.classList.add('show');
       setTimeout(() => {
         const w = window.open(waUrl(t), '_blank');
