@@ -10,13 +10,14 @@
   --navy-600:#20476F; --navy-500:#306191;
   --orange-500:#1AB5B9; --orange-400:#5CD6DA; --orange-700:#0F7C7F;
   --gold-500:#FFC247; --gold-400:#FFD479;
+  --coral-500:#FF6B57; --coral-400:#FF9A8B;
   --bg:#F5F8FA; --bg-soft:#E8F0F4;
   --ink:#0F2236; --ink-muted:#566C7E;
   --on-dark:#E8F0F7; --on-dark-muted:#A9BDD0;
   --line:#D3E0E6;
   --ease:cubic-bezier(.2,.7,.2,1);
   --sh-orange:0 10px 30px -8px rgba(26,181,185,.5);
-  --header-h:64px;
+  --header-h:96px;
   --f-title:"Sora",system-ui,sans-serif;
   --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -117,8 +118,8 @@ html.gone .loader{display:none}
 .route{display:none}
 
 /* ---------- Encabezado ---------- */
-.header{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--header-h);transition:transform .45s var(--ease),background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
-.header.scrolled{background:rgba(10,26,43,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.1)}
+.header{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--header-h);transition:transform .45s var(--ease),height .3s var(--ease),background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+.header.scrolled{height:72px;background:rgba(10,26,43,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.1)}
 .header.hide{transform:translateY(-100%)}
 .header-in{height:100%;width:min(1200px,100% - 2rem);margin-inline:auto;display:flex;align-items:center;gap:1rem}
 .brand{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
@@ -127,7 +128,8 @@ html.gone .loader{display:none}
 .brand-txt strong{font:700 .98rem/1.1 var(--f-title);letter-spacing:-.01em}
 .brand-txt em{font:500 .62rem/1.4 var(--f-mono);letter-spacing:.2em;color:var(--orange-400);font-style:normal}
 /* Logotipo oficial sobre tarjeta blanca: el azul marino del logo no se vería sobre el fondo oscuro */
-.brand-logo{display:block;height:56px;width:auto;padding:4px 12px;background:#fff;border-radius:12px;box-shadow:0 8px 22px -10px rgba(0,0,0,.55)}
+.brand-logo{display:block;height:80px;width:auto;padding:4px 12px;background:#fff;border-radius:12px;box-shadow:0 8px 22px -10px rgba(0,0,0,.55);transition:height .3s var(--ease)}
+.header.scrolled .brand-logo{height:64px}
 .nav{display:none;margin-left:auto;gap:1.8rem}
 .nav a{position:relative;font-size:.92rem;font-weight:500;color:var(--on-dark);text-decoration:none;padding:.3rem 0}
 .nav a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--orange-500);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
@@ -361,11 +363,11 @@ html.js .tl.in .tl-row{opacity:1;translate:0 0;transition:opacity .7s var(--ease
 .tl-date{color:var(--orange-400);font-size:.72rem}
 .tl-row h3{font-size:1.1rem;color:#fff}
 .tl-row h3 a{text-decoration:none;border-bottom:1.5px dashed var(--orange-400)}
-.tl-last{border:1.5px dashed var(--gold-500);background:rgba(255,194,71,.08)}
-.tl-last:hover{background:rgba(255,194,71,.15)}
-.tl-last .tl-dot{border-color:var(--gold-500)}
-.tl-last .tl-date{color:var(--gold-500);font-weight:700}
-.tl-last h3 a{color:var(--gold-400);border-bottom-color:var(--gold-400)}
+.tl-last{border:1.5px dashed var(--coral-500);background:rgba(255,107,87,.1)}
+.tl-last:hover{background:rgba(255,107,87,.18)}
+.tl-last .tl-dot{border-color:var(--coral-500)}
+.tl-last .tl-date{color:var(--coral-500);font-weight:700}
+.tl-last h3 a{color:var(--coral-400);border-bottom-color:var(--coral-400)}
 .tag{justify-self:start;margin-top:.4rem;font:500 .64rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;padding:.35rem .6rem;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:var(--on-dark-muted)}
 .tag-on{background:var(--orange-500);border-color:var(--orange-500);color:var(--navy-900)}
 .tl-pkg{position:absolute;left:6px;top:14px;width:12px;height:12px;border-radius:3px;background:var(--orange-500);box-shadow:0 0 14px 3px rgba(26,181,185,.7);animation:pkgFall 5s ease-in-out infinite}
@@ -391,13 +393,13 @@ html:not(.js) .conf-curtain{display:none}
 .panel p{color:var(--on-dark-muted)}
 .panel-n{color:var(--orange-400)}
 .chip-info{font:500 .8rem/1.4 var(--f-body);padding:.5rem .8rem;border-radius:10px;background:rgba(26,181,185,.14);border:1px solid rgba(26,181,185,.4);color:var(--orange-400)}
-/* Conferencia 02 en otro color (ámbar) para distinguirla de la 01 (verde azulado) */
-.panel-alt{background:rgba(255,194,71,.1);border-color:rgba(255,194,71,.55)}
-.panel-alt:hover{background:rgba(255,194,71,.16)}
-.panel-alt .panel-n{color:var(--gold-400)}
-.panel-alt .chip-info{background:rgba(255,194,71,.16);border-color:rgba(255,194,71,.5);color:var(--gold-400)}
-.panel-alt .btn-primary{background:var(--gold-500);box-shadow:0 10px 30px -8px rgba(255,194,71,.5)}
-.panel-alt .btn-primary:hover{background:var(--gold-400)}
+/* Conferencia 02 en otro color (coral) para distinguirla de la 01 (verde azulado) */
+.panel-alt{background:rgba(255,107,87,.12);border-color:rgba(255,107,87,.6)}
+.panel-alt:hover{background:rgba(255,107,87,.2)}
+.panel-alt .panel-n{color:var(--coral-400)}
+.panel-alt .chip-info{background:rgba(255,107,87,.18);border-color:rgba(255,107,87,.55);color:var(--coral-400)}
+.panel-alt .btn-primary{background:var(--coral-500);box-shadow:0 10px 30px -8px rgba(255,107,87,.55)}
+.panel-alt .btn-primary:hover{background:var(--coral-400)}
 .event-band{position:relative;margin-top:3.6rem;padding:1.8rem 1.5rem;border-radius:18px;background:var(--orange-500);color:var(--navy-900);display:grid;gap:1.2rem;justify-items:start}
 .event-band::before,.event-band::after{content:"";position:absolute;left:0;right:0;height:14px;background:var(--orange-500);pointer-events:none}
 .event-band::before{top:-13px;clip-path:polygon(0 100%,2.5% 0,5% 100%,7.5% 0,10% 100%,12.5% 0,15% 100%,17.5% 0,20% 100%,22.5% 0,25% 100%,27.5% 0,30% 100%,32.5% 0,35% 100%,37.5% 0,40% 100%,42.5% 0,45% 100%,47.5% 0,50% 100%,52.5% 0,55% 100%,57.5% 0,60% 100%,62.5% 0,65% 100%,67.5% 0,70% 100%,72.5% 0,75% 100%,77.5% 0,80% 100%,82.5% 0,85% 100%,87.5% 0,90% 100%,92.5% 0,95% 100%,97.5% 0,100% 100%)}
